@@ -1,61 +1,89 @@
-# AURORA — SIH26061 Frontend
+# AURORA
+### AI Unified Renewable Optimization & Resource Allocation
 
-AURORA is the frontend command center for **AI-Driven Smart Energy Management System for Polar Research Stations**.
+**Intelligent Energy Management for Polar Research Stations ❄️**
 
-## Frontend architecture
+AURORA is an AI-driven energy management platform developed under **Smart India Hackathon (SIH26061)**. It aims to make energy management in remote polar research stations smarter through machine learning-based forecasting, renewable energy monitoring, and resource optimization.
+
+## ✨ Key Features
+
+- **Energy Forecasting:** XGBoost-based load forecasting.
+- **Renewable Prediction:** Solar and wind forecasting modules.
+- **Smart Energy Dashboard:** Centralized monitoring of energy resources.
+- **Energy Optimization:** Resource allocation using a rule-based dispatch system.
+- **Battery & Fuel Management:** Monitoring essential energy resources.
+- **System Alerts:** Operational status and alert monitoring.
+
+## ⚙️ Tech Stack
+
+- **Frontend:** React, Vite, JavaScript
+- **Backend:** Python, FastAPI
+- **Machine Learning:** XGBoost, Scikit-learn
+- **Data Processing:** Pandas, NumPy
+- **Tools:** Git, GitHub, Docker
+
+## 🏗️ Architecture
 
 ```text
-src/
-├── components/
-│   ├── charts/       # Recharts-based forecast, dispatch, battery and analytics visuals
-│   ├── common/       # Reusable cards, headers, alerts, status pills and toast
-│   ├── energy/       # Energy-flow, battery, fuel and system-health widgets
-│   └── layout/       # Topbar, sidebar and application shell
-├── data/             # Demo station telemetry and UI configuration
-├── hooks/            # React hooks used by the UI
-├── pages/            # Product modules / screens
-├── services/         # Backend API integration layer with mock fallback
-├── App.jsx           # Route-like module switcher and global state
-├── main.jsx          # React entry point
-└── styles.css        # AURORA visual system
+Energy & Weather Data
+        ↓
+ML Forecasting Models
+        ↓
+FastAPI Backend
+        ↓
+Forecasting & Optimization APIs
+        ↓
+React Dashboard
 ```
 
-## Product screens
+## 📁 Project Structure
 
-- Overview / Energy Command Center
-- Live Monitor
-- Energy Flow
-- Forecasting
-- Optimization
-- Fuel Management
-- Battery Management
-- Reports & Analytics
-- Alerts & Events
-- Settings
-- Help & Documentation
+```text
+AURORA/
+├── backend/       # FastAPI backend
+├── frontend/      # React dashboard
+├── ml/            # Forecasting models
+├── optimizer/     # Energy dispatch
+├── simulation/    # Station simulation
+├── docker/        # Docker configuration
+└── docs/          # API documentation
+```
 
-## Run locally
+## 🚀 Getting Started
 
+**Backend**
 ```bash
+cd backend
+python -m venv .venv
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+
+**Frontend**
+```bash
+cd frontend
 npm install
 npm run dev
 ```
 
-The UI starts in simulation mode by default. To connect the FastAPI backend later, copy `.env.example` to `.env` and set:
+Backend API documentation: `http://localhost:8000/docs`
 
-```text
-VITE_API_BASE_URL=http://localhost:8000
-VITE_USE_MOCK=false
-```
+## 🔬 Current Limitations
 
-Expected backend endpoints already referenced by the frontend:
+- Load forecasting currently uses physically constrained synthetic station data, not measured Bharati/Maitri telemetry.
+- Optimization currently uses a rule-based dispatch fallback.
+- MILP/OR-Tools integration and validation with real station data remain future improvements.
 
-```text
-GET  /api/dashboard
-POST /api/optimization/run
-GET  /api/forecast/load
-```
+## 🔮 Future Scope
 
-## Design direction
+- Integration of real polar station datasets.
+- Advanced energy optimization using MILP.
+- Improved renewable energy forecasting.
+- Real-time monitoring and intelligent resource allocation.
 
-Dark polar-tech command center, cyan/green energy signals, high-contrast operational metrics, dense analytical cards, and operator-first controls. The interface is intentionally designed around the AURORA system architecture: prediction → optimization → simulation → operator decision.
+---
+
+**Project:** SIH26061  
+**Team:** KAIROS | Hackathon Club G-03
+
+*Building smarter and more sustainable energy solutions for extreme environments.*
