@@ -64,19 +64,6 @@ npm run dev
 
 API Documentation: `http://localhost:8000/docs`
 
-## 🔬 Current Limitations
-
-- Load forecasting uses physically constrained synthetic station data, not measured Bharati/Maitri telemetry.
-- Optimization currently uses a rule-based dispatch fallback.
-- Real station data validation and MILP/OR-Tools integration remain future improvements.
-
-## 🔮 Future Scope
-
-- Integration of real polar station datasets.
-- Advanced MILP-based energy optimization.
-- Improved renewable forecasting.
-- Real-time monitoring and intelligent resource allocation.
-
 ---
 
 **SIH26061 | Team KAIROS | Hackathon Club G-03**
