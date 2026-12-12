@@ -1,56 +1,84 @@
-# AURORA — SIH26061 Integrated Prototype
+# AURORA
+### AI Unified Renewable Optimization & Resource Allocation
 
-AURORA is an AI-driven smart energy management prototype for polar research stations.
-This integrated package connects the React frontend to a FastAPI backend and the existing ML forecasting layer.
+**Intelligent Energy Management for Polar Research Stations ❄️**
 
-## Current data flow
+AURORA is an AI-driven energy management platform developed under **Smart India Hackathon (SIH26061)**. It combines machine learning-based forecasting, renewable energy monitoring, and resource optimization to support smarter energy management in remote polar research stations.
+
+## ✨ Key Features
+
+- **Energy Forecasting:** XGBoost-based load forecasting.
+- **Renewable Prediction:** Solar and wind forecasting modules.
+- **Smart Dashboard:** Centralized energy monitoring.
+- **Energy Optimization:** Rule-based energy dispatch.
+- **Battery & Fuel Management:** Monitoring essential energy resources.
+- **System Alerts:** Operational status and alert monitoring.
+
+## ⚙️ Tech Stack
+
+React • Vite • JavaScript • Python • FastAPI • XGBoost • Scikit-learn • Pandas • NumPy • Docker
+
+## 🏗️ Architecture
 
 ```text
-ML dataset + XGBoost model
+Energy & Weather Data
         ↓
-FastAPI ForecastService
+ML Forecasting Models
         ↓
-Dashboard / Forecast / Optimization APIs
+FastAPI Backend
         ↓
-React AURORA frontend
+Forecasting & Optimization APIs
+        ↓
+React Dashboard
 ```
 
-The optimization endpoint currently uses a transparent rule-based dispatch fallback so the integration can be demonstrated immediately. Replace `optimizer/dispatch.py` with the planned MILP/OR-Tools engine once the full optimization formulation is ready.
+## 📁 Project Structure
 
-## Run backend
+```text
+AURORA/
+├── backend/       # FastAPI backend
+├── frontend/      # React dashboard
+├── ml/            # ML forecasting models
+├── optimizer/     # Energy dispatch
+├── simulation/    # Station simulation
+├── docker/        # Docker configuration
+└── docs/          # Documentation
+```
 
+## 🚀 Getting Started
+
+**Backend**
 ```bash
 cd backend
-python3 -m venv .venv
-source .venv/bin/activate
+python -m venv .venv
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-Check:
-
-```bash
-curl http://localhost:8000/api/health
-curl 'http://localhost:8000/api/dashboard?station=bharati'
-curl 'http://localhost:8000/api/forecast/load?station=bharati&horizon=24'
-```
-
-## Run frontend
-
+**Frontend**
 ```bash
 cd frontend
 npm install
-cp .env.example .env
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+API Documentation: `http://localhost:8000/docs`
 
-## ML
+## 🔬 Current Limitations
 
-The `ml/` folder is the previously implemented AURORA forecasting package. It contains the XGBoost load model and renewable physics models plus their development artifacts.
+- Load forecasting uses physically constrained synthetic station data, not measured Bharati/Maitri telemetry.
+- Optimization currently uses a rule-based dispatch fallback.
+- Real station data validation and MILP/OR-Tools integration remain future improvements.
 
-## Important limitation
+## 🔮 Future Scope
 
-The ML package uses physically constrained synthetic station load data for development. Do not present it as measured Bharati/Maitri telemetry. Replace/augment the weather and load inputs with authoritative station data when available.
-# AURORA-Test
+- Integration of real polar station datasets.
+- Advanced MILP-based energy optimization.
+- Improved renewable forecasting.
+- Real-time monitoring and intelligent resource allocation.
+
+---
+
+**SIH26061 | Team KAIROS | Hackathon Club G-03**
+
+*Building smarter and more sustainable energy solutions for extreme environments.*
